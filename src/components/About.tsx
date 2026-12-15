@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Clock, HeartHandshake, Layers, MapPin, ShieldCheck } from 'lucide-react';
+import { resolveAssetPath } from '../utils/assetUrl';
 
 const ABOUT_FEATURES = [
   {
@@ -43,7 +44,7 @@ export function About() {
             >
               {!imgError ? (
                 <img
-                  src="/src/assets/images/about_pharmacy_care_1797304629623.jpg"
+                  src={resolveAssetPath('src/assets/images/about_pharmacy_care_1797304629623.jpg')}
                   alt="Pharmacist carefully reviewing a printed prescription and organizing medicine boxes at AmirMeds"
                   className="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-[490px]"
                   loading="lazy"

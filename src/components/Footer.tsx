@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Instagram, MapPin, X } from 'lucide-react';
 import { SERVICES } from '../data/amirMedsContent';
+import { resolveAssetPath } from '../utils/assetUrl';
 
 type LegalModalType = 'privacy' | 'terms' | null;
 
@@ -42,7 +43,7 @@ export function Footer() {
               className="inline-flex items-center gap-3"
             >
               <img
-                src="/assets/aistudio/image_1a43a17a.png"
+                src={resolveAssetPath('assets/aistudio/image_1a43a17a.png')}
                 alt="AmirMeds official logo"
                 className="h-14 w-14 rounded-full bg-white object-contain shadow-sm"
                 width={56}

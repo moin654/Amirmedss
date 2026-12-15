@@ -1,9 +1,9 @@
 import express from 'express';
 import crypto from 'crypto';
 import fs from 'fs';
+import http from 'http';
 import path from 'path';
 import multer from 'multer';
-import { createServer as createViteServer } from 'vite';
 import {
   MAX_PRESCRIPTION_BYTES,
   checkFileSignature,
@@ -44,6 +44,7 @@ const upload = multer({
 
 async function startServer() {
   const app = express();
+  const httpServer = http.createServer(app);
   const PORT = 3000;
 
   app.set('trust proxy', 1);
@@ -177,10 +178,23 @@ async function startServer() {
   );
 
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
+    const hmrEnabled = process.env.DISABLE_HMR !== 'true';
+    const appUrlHost = (() => {
+      try {
+        return process.env.APP_URL ? new URL(process.env.APP_URL).hostname : null;
+      } catch {
+        return null;
+      }
+    })();
+
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
-        hmr: process.env.DISABLE_HMR !== 'true',
+        allowedHosts: appUrlHost ? [appUrlHost] : undefined,
+        hmr: hmrEnabled,
+        watch: process.env.DISABLE_HMR === 'true' ? null : {},
+        ws: { server: httpServer },
       },
       appType: 'spa',
     });
@@ -198,7 +212,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`AmirMeds server running on http://0.0.0.0:${PORT}`);
   });
 }

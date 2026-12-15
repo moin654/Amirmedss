@@ -172,10 +172,11 @@ export function ContactForm({
         if (data?.fieldErrors && typeof data.fieldErrors === 'object') {
           setFieldErrors(data.fieldErrors as Record<string, string>);
         }
-        setServerError(
-          data?.error ??
-            'We could not submit your request right now. Please check your details and try again.'
-        );
+        const fallbackMessage =
+          response.status === 404 || response.status === 405
+            ? 'Direct online form submission is unavailable on this static host. Please message our team directly on Instagram (@amirmeds20) or use the live AmirMeds web app.'
+            : 'We could not submit your request right now. Please check your details and try again.';
+        setServerError(data?.error ?? fallbackMessage);
         return;
       }
 

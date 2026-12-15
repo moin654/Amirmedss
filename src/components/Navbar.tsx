@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { resolveAssetPath } from '../utils/assetUrl';
 
 interface NavbarProps {
   onOrderClick: () => void;
@@ -77,7 +78,7 @@ export function Navbar({ onOrderClick }: NavbarProps) {
           aria-label="AmirMeds Home"
         >
           <img
-            src="/assets/aistudio/image_1a43a17a.png"
+            src={resolveAssetPath('assets/aistudio/image_1a43a17a.png')}
             alt="AmirMeds official logo"
             className="h-11 w-11 rounded-full object-contain bg-white shadow-xs sm:h-12 sm:w-12"
             width={48}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, CheckCircle2, FileText, PackageCheck, Truck } from 'lucide-react';
+import { resolveAssetPath } from '../utils/assetUrl';
 
 interface HeroProps {
   onOrderClick: () => void;
@@ -108,7 +109,7 @@ export function Hero({ onOrderClick, onExploreServices }: HeroProps) {
             >
               {!imgError ? (
                 <img
-                  src="/src/assets/images/hero_pharmacy_delivery_1797304630375.jpg"
+                  src={resolveAssetPath('src/assets/images/hero_pharmacy_delivery_1797304630375.jpg')}
                   alt="Pharmacist carefully preparing an insulated emerald and white medicine delivery package"
                   className="aspect-[4/3] w-full object-cover object-center lg:min-h-[440px]"
                   loading="eager"

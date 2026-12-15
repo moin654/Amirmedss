@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, CalendarDays, Info, Pill } from 'lucide-react';
 import { TIME_WINDOWS, WEEK_DAYS, type TimeWindow } from '../data/amirMedsContent';
+import { resolveAssetPath } from '../utils/assetUrl';
 
 interface MedicationOrganizationProps {
   onGetStarted: () => void;
@@ -113,7 +114,7 @@ export function MedicationOrganization({ onGetStarted }: MedicationOrganizationP
             >
               {!imgError ? (
                 <img
-                  src="/src/assets/images/weekly_pill_organizer_1797304629482.jpg"
+                  src={resolveAssetPath('src/assets/images/weekly_pill_organizer_1797304629482.jpg')}
                   alt="21-compartment weekly pill organizer arranged across seven days and three daily dose rows"
                   className="aspect-[4/3] w-full object-cover"
                   loading="lazy"
