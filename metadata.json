@@ -1,0 +1,6 @@
+{
+  "name": "AmirMeds — Your Health, Our Priority",
+  "description": "Online pharmacy, prescription sharing, daily pill box organization, and medicine delivery serving Rawalpindi and Islamabad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
